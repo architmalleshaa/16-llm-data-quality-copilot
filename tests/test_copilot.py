@@ -21,5 +21,17 @@ class CopilotTests(unittest.TestCase):
         self.assertEqual(result["category"],"missingness")
         sent=post.call_args.kwargs["json"]["messages"][1]["content"]
         self.assertNotIn("a@b.com",sent); self.assertIn("[REDACTED_EMAIL]",sent)
+    @patch("dq_copilot.client.time.sleep", return_value=None)
+    @patch("dq_copilot.client.httpx.post")
+    def test_retry_receipt_records_rate_limit_then_success(self, post, _sleep):
+        limited=FakeResponse(); limited.status_code=429
+        limited.raise_for_status=lambda: None
+        ok=FakeResponse()
+        post.side_effect=[limited,ok]
+        client=OpenAICompatibleClient("https://example.invalid/v1","secret","model")
+        result,receipt=client.triage_with_receipt({"incident_id":"INC-1","sample":"safe"})
+        self.assertEqual(result["category"],"missingness")
+        self.assertEqual([item["status_code"] for item in receipt["attempts"]],[429,200])
+
 
 if __name__=="__main__": unittest.main()

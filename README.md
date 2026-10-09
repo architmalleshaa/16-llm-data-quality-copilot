@@ -16,18 +16,19 @@ Use Gemini and OpenAI-compatible APIs to explain deterministic data-quality fail
 - JSON-schema validation, retry and redaction tests
 - pandas and NumPy evaluation harness
 - Measured accuracy, latency, token or cost and failure report
+- Optional real-provider run that records latency, usage tokens, status codes and retries without storing the API key
 
 ## Evidence status
 
 | Claim | Evidence level | Evidence |
 |---|---|---|
 | LLMs / GenAI | tested_local | schema-constrained incident triage and validation implemented; paid calls remain optional |
-| Gemini / OpenAI-compatible APIs | tested_local | provider-neutral client, bounded retries and mocked HTTP contract test |
+| Gemini / OpenAI-compatible APIs | tested_local | provider-neutral client, bounded retries, usage/latency instrumentation and a mocked 429-to-200 retry test |
 | pandas / NumPy | tested_local | five-incident evaluation and 2,000-sample bootstrap confidence interval |
 | LLM evaluation | tested_local | human answer key, category/action scoring and saved evaluation CSV |
 | responsible AI | tested_local | email/phone redaction, mismatched-ID rejection and deterministic-rule authority |
 
-Run `make test`, `make run`, or `make evidence`. The local evaluation deliberately makes no paid API call; real-provider evidence can be added separately without changing the implemented evidence.
+Run `make test`, `make run`, `make live-provider`, or `make evidence`. The live target saves status, latency and token usage without storing the API key; it is only run with explicit approval because it sends three synthetic incidents to the configured provider and can incur a small charge.
 
 ## Delivery method
 

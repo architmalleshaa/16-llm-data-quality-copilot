@@ -1,4 +1,4 @@
-.PHONY: help setup run status evidence test
+.PHONY: help setup run live-provider status evidence test
 
 help:
 	@echo 'status   Show evidence state'
@@ -12,6 +12,9 @@ setup:
 
 run:
 	PYTHONPATH=src .venv/bin/python scripts/run_evaluation.py
+
+live-provider:
+	PYTHONPATH=src .venv/bin/python scripts/run_live_provider.py
 
 status:
 	@python3 scripts/evidence_gate.py

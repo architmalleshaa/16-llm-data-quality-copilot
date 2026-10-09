@@ -10,12 +10,13 @@
       ],
       "evidence_paths": [
         "src/dq_copilot/client.py",
+        "scripts/run_live_provider.py",
         "src/dq_copilot/validation.py",
         "evidence/run_receipt.json"
       ],
       "measured_results": [
         "5 deterministic incidents evaluated",
-        "3 unit tests passed"
+        "4 unit tests passed"
       ],
       "evidence_level": "tested_local"
     },
@@ -27,10 +28,13 @@
       ],
       "evidence_paths": [
         "src/dq_copilot/client.py",
+        "scripts/run_live_provider.py",
         "tests/test_copilot.py"
       ],
       "measured_results": [
-        "provider-neutral chat-completions client with mocked contract test"
+        "provider-neutral chat-completions client with mocked contract test",
+        "retry receipt captured a simulated HTTP 429 followed by HTTP 200",
+        "live runner records tokens, latency, status codes and retries without saving the API key"
       ],
       "evidence_level": "tested_local"
     },
