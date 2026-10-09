@@ -1,0 +1,56 @@
+{
+  "project": "LLM-Assisted Data-Quality Incident Triage",
+  "status": "planned",
+  "created": "2026-10-08",
+  "claims": {
+    "LLMs_GenAI": {
+      "status": "planned",
+      "requirements": [
+        "real API calls recorded with secrets redacted",
+        "structured generation validated",
+        "failure modes evaluated"
+      ],
+      "evidence_paths": [],
+      "measured_results": []
+    },
+    "Gemini_OpenAI_compatible_APIs": {
+      "status": "planned",
+      "requirements": [
+        "provider-neutral client tested",
+        "rate limits and retries handled",
+        "provider behavior compared"
+      ],
+      "evidence_paths": [],
+      "measured_results": []
+    },
+    "pandas_NumPy": {
+      "status": "planned",
+      "requirements": [
+        "evaluation dataset processed",
+        "quality metrics and confidence intervals calculated"
+      ],
+      "evidence_paths": [],
+      "measured_results": []
+    },
+    "LLM_evaluation": {
+      "status": "planned",
+      "requirements": [
+        "human answer key exists",
+        "accuracy and groundedness rubric applied",
+        "error analysis saved"
+      ],
+      "evidence_paths": [],
+      "measured_results": []
+    },
+    "responsible_AI": {
+      "status": "planned",
+      "requirements": [
+        "PII redaction tested",
+        "deterministic rules remain authoritative",
+        "unsupported-output fallback verified"
+      ],
+      "evidence_paths": [],
+      "measured_results": []
+    }
+  }
+}
