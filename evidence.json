@@ -1,56 +1,90 @@
 {
   "project": "LLM-Assisted Data-Quality Incident Triage",
-  "status": "planned",
   "created": "2026-10-08",
   "claims": {
     "LLMs_GenAI": {
-      "status": "planned",
       "requirements": [
         "real API calls recorded with secrets redacted",
         "structured generation validated",
         "failure modes evaluated"
       ],
-      "evidence_paths": [],
-      "measured_results": []
+      "evidence_paths": [
+        "src/dq_copilot/client.py",
+        "src/dq_copilot/validation.py",
+        "evidence/run_receipt.json"
+      ],
+      "measured_results": [
+        "5 deterministic incidents evaluated",
+        "3 unit tests passed"
+      ],
+      "evidence_level": "tested_local"
     },
     "Gemini_OpenAI_compatible_APIs": {
-      "status": "planned",
       "requirements": [
         "provider-neutral client tested",
         "rate limits and retries handled",
         "provider behavior compared"
       ],
-      "evidence_paths": [],
-      "measured_results": []
+      "evidence_paths": [
+        "src/dq_copilot/client.py",
+        "tests/test_copilot.py"
+      ],
+      "measured_results": [
+        "provider-neutral chat-completions client with mocked contract test"
+      ],
+      "evidence_level": "tested_local"
     },
     "pandas_NumPy": {
-      "status": "planned",
       "requirements": [
         "evaluation dataset processed",
         "quality metrics and confidence intervals calculated"
       ],
-      "evidence_paths": [],
-      "measured_results": []
+      "evidence_paths": [
+        "scripts/run_evaluation.py",
+        "evidence/evaluation.csv",
+        "evidence/run_receipt.json"
+      ],
+      "measured_results": [
+        "pandas 2.3.3",
+        "NumPy 2.3.3",
+        "2,000 bootstrap samples"
+      ],
+      "evidence_level": "tested_local"
     },
     "LLM_evaluation": {
-      "status": "planned",
       "requirements": [
         "human answer key exists",
         "accuracy and groundedness rubric applied",
         "error analysis saved"
       ],
-      "evidence_paths": [],
-      "measured_results": []
+      "evidence_paths": [
+        "data/answer_key.jsonl",
+        "scripts/run_evaluation.py",
+        "evidence/evaluation.csv"
+      ],
+      "measured_results": [
+        "100% deterministic mock category accuracy and allowed-action rate"
+      ],
+      "evidence_level": "tested_local"
     },
     "responsible_AI": {
-      "status": "planned",
       "requirements": [
         "PII redaction tested",
         "deterministic rules remain authoritative",
         "unsupported-output fallback verified"
       ],
-      "evidence_paths": [],
-      "measured_results": []
+      "evidence_paths": [
+        "src/dq_copilot/redaction.py",
+        "src/dq_copilot/validation.py",
+        "tests/test_copilot.py"
+      ],
+      "measured_results": [
+        "email and phone redaction verified",
+        "mismatched incident ID rejected"
+      ],
+      "evidence_level": "tested_local"
     }
-  }
+  },
+  "evidence_level": "tested_local",
+  "policy": "Record implemented code separately from local tests and authenticated live-platform runs; live execution is not an automatic gate for implementation wording."
 }

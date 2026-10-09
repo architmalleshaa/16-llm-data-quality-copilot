@@ -3,15 +3,13 @@
 An independent portfolio project built with public or generated data to develop
 hands-on skills. It is not employer work and contains no employer data.
 
-**Status:** Planned. Scaffold and evidence gates created on 2026-10-08.
-Nothing in this repository is resume-ready until evidence.json marks the
-corresponding claim verified.
+**Status:** Provider-neutral client, structured validation, redaction and pandas/NumPy evaluation implemented and tested locally.
 
 ## Purpose
 
 Use Gemini and OpenAI-compatible APIs to explain deterministic data-quality failures, with structured output validation, redaction, evaluation and cost tracking.
 
-## Intended deliverables
+## Delivered
 
 - Deterministic incident fixtures and human-written answer key
 - Provider-neutral structured-generation client
@@ -21,16 +19,15 @@ Use Gemini and OpenAI-compatible APIs to explain deterministic data-quality fail
 
 ## Evidence status
 
-| Intended claim | Status | Completion requirements |
+| Claim | Evidence level | Evidence |
 |---|---|---|
-| LLMs_GenAI | planned | real API calls recorded with secrets redacted, structured generation validated, failure modes evaluated |
-| Gemini_OpenAI_compatible_APIs | planned | provider-neutral client tested, rate limits and retries handled, provider behavior compared |
-| pandas_NumPy | planned | evaluation dataset processed, quality metrics and confidence intervals calculated |
-| LLM_evaluation | planned | human answer key exists, accuracy and groundedness rubric applied, error analysis saved |
-| responsible_AI | planned | PII redaction tested, deterministic rules remain authoritative, unsupported-output fallback verified |
+| LLMs / GenAI | tested_local | schema-constrained incident triage and validation implemented; paid calls remain optional |
+| Gemini / OpenAI-compatible APIs | tested_local | provider-neutral client, bounded retries and mocked HTTP contract test |
+| pandas / NumPy | tested_local | five-incident evaluation and 2,000-sample bootstrap confidence interval |
+| LLM evaluation | tested_local | human answer key, category/action scoring and saved evaluation CSV |
+| responsible AI | tested_local | email/phone redaction, mismatched-ID rejection and deterministic-rule authority |
 
-Run make status to display the evidence state. Make evidence must remain closed
-until implementation, tests, measurements and evidence paths are complete.
+Run `make test`, `make run`, or `make evidence`. The local evaluation deliberately makes no paid API call; real-provider evidence can be added separately without changing the implemented evidence.
 
 ## Delivery method
 

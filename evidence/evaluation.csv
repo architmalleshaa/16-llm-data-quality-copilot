@@ -1,0 +1,6 @@
+incident_id,category,summary,evidence,recommended_action,confidence,category_correct,action_allowed
+INC-001,missingness,not_null failed for customer_id,"['42', '1000']",quarantine,0.9,True,True
+INC-002,duplicate,unique failed for order_id,"['18', '1000']",deduplicate,0.9,True,True
+INC-003,referential_integrity,referential_integrity failed for product_id,"['11', '1000']",quarantine,0.9,True,True
+INC-004,freshness,freshness failed for event_time,"['31', '24']",pipeline investigation,0.9,True,True
+INC-005,range_violation,accepted_range failed for quantity,"['9', '1', '500']",quarantine,0.9,True,True

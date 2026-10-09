@@ -1,0 +1,14 @@
+{
+  "generated_at_utc": "2026-10-09T04:03:14.589949+00:00",
+  "incidents": 5,
+  "category_accuracy": 1.0,
+  "allowed_action_rate": 1.0,
+  "accuracy_bootstrap_95_ci": [
+    1.0,
+    1.0
+  ],
+  "pii_redaction_verified": true,
+  "evaluation_mode": "deterministic mock; no paid API call",
+  "pandas_version": "2.3.3",
+  "numpy_version": "2.3.3"
+}

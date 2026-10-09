@@ -1,14 +1,14 @@
 # Sprint 01: Foundation
 
-**Status:** Planned
+**Status:** Completed 2026-10-09
 **Goal:** Establish a runnable minimum slice and its first trustworthy test.
 
 ## Committed scope
 
-- [ ] Define incident JSON schema and five deterministic failure cases
-- [ ] Write the human answer key before model calls
-- [ ] Implement the provider interface with mocked tests
-- [ ] Add redaction and malformed-response rejection
+- [x] Define incident JSON schema and five deterministic failure cases
+- [x] Write the human answer key before model calls
+- [x] Implement the provider interface with mocked tests
+- [x] Add redaction and malformed-response rejection
 
 ## Definition of done
 

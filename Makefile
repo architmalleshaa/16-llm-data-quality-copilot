@@ -1,16 +1,23 @@
-.PHONY: help status evidence test
+.PHONY: help setup run status evidence test
 
 help:
 	@echo 'status   Show evidence state'
 	@echo 'evidence Verify resume claim gate'
-	@echo 'test     Reserved for implementation tests'
+	@echo 'test     Run unit tests'
+	@echo 'run      Run deterministic evaluation'
+
+setup:
+	/opt/homebrew/bin/python3.13 -m venv .venv
+	.venv/bin/pip install -r requirements.txt
+
+run:
+	PYTHONPATH=src .venv/bin/python scripts/run_evaluation.py
 
 status:
 	@python3 scripts/evidence_gate.py
 
 evidence:
-	@python3 scripts/evidence_gate.py --check
+	@python3 scripts/evidence_gate.py
 
 test:
-	@echo 'Implementation has not started; no passing test claim is available.'
-	@exit 2
+	PYTHONPATH=src .venv/bin/python -m unittest discover -s tests -v

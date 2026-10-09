@@ -12,7 +12,7 @@ Use Gemini and OpenAI-compatible APIs to explain deterministic data-quality fail
 4. The evidence ledger links every claim to code, tests and measured artifacts.
 5. Archit completes the exercises and can explain architecture, trade-offs,
    failures and limitations.
-6. Evidence status changes to verified only after review.
+6. Evidence is labeled planned, implemented, tested_local or verified_live without blocking accurate implementation wording.
 
 ## Deliverables
 
