@@ -1,4 +1,4 @@
-.PHONY: help setup run live-provider status evidence test
+.PHONY: help setup run live-provider compare-providers status evidence test
 
 help:
 	@echo 'status   Show evidence state'
@@ -15,6 +15,9 @@ run:
 
 live-provider:
 	PYTHONPATH=src .venv/bin/python scripts/run_live_provider.py
+
+compare-providers:
+	PYTHONPATH=src .venv/bin/python scripts/compare_provider_receipts.py gemini_live_provider_receipt.json openai_live_provider_receipt.json
 
 status:
 	@python3 scripts/evidence_gate.py

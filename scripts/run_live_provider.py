@@ -26,6 +26,7 @@ parser.add_argument("--base-url", default=os.environ.get("LLM_BASE_URL", "https:
 parser.add_argument("--limit", type=int, default=3)
 parser.add_argument("--input-price-per-million", type=float)
 parser.add_argument("--output-price-per-million", type=float)
+parser.add_argument("--receipt-name")
 args = parser.parse_args()
 
 key = os.environ.get("GEMINI_API_KEY") or os.environ.get("OPENAI_API_KEY")
@@ -83,6 +84,9 @@ receipt = {
     "secret_redaction": "API key omitted",
     "calls": rows,
 }
-path = ROOT / "evidence" / "live_provider_receipt.json"
+receipt_name = args.receipt_name or f"{args.provider.lower().replace(' ', '_')}_live_provider_receipt.json"
+if pathlib.Path(receipt_name).name != receipt_name or not receipt_name.endswith(".json"):
+    raise SystemExit("--receipt-name must be a simple .json filename")
+path = ROOT / "evidence" / receipt_name
 path.write_text(json.dumps(receipt, indent=2) + "\n")
 print(json.dumps({key: value for key, value in receipt.items() if key != "calls"}, indent=2))

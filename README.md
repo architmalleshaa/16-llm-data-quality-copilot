@@ -16,7 +16,8 @@ Use Gemini and OpenAI-compatible APIs to explain deterministic data-quality fail
 - JSON-schema validation, retry and redaction tests
 - pandas and NumPy evaluation harness
 - Measured accuracy, latency, token or cost and failure report
-- Optional real-provider run that records latency, usage tokens, status codes and retries without storing the API key
+- Optional real-provider runs that record latency, usage tokens, status codes and retries without storing API keys
+- Receipt-to-receipt Gemini versus OpenAI comparison for accuracy, allowed actions, latency, tokens, retries and estimated cost
 
 ## Evidence status
 
@@ -28,7 +29,7 @@ Use Gemini and OpenAI-compatible APIs to explain deterministic data-quality fail
 | LLM evaluation | tested_local | human answer key, category/action scoring and saved evaluation CSV |
 | responsible AI | tested_local | email/phone redaction, mismatched-ID rejection and deterministic-rule authority |
 
-Run `make test`, `make run`, `make live-provider`, or `make evidence`. The live target saves status, latency and token usage without storing the API key; it is only run with explicit approval because it sends three synthetic incidents to the configured provider and can incur a small charge.
+Run `make test`, `make run`, `make live-provider`, `make compare-providers`, or `make evidence`. Each live target saves a provider-specific receipt without storing the API key. The comparison command refuses mocked receipts. Live calls are only run with explicit approval because they send three synthetic incidents to the configured provider and may consume paid credits.
 
 ## Delivery method
 
